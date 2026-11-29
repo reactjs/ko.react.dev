@@ -97,7 +97,6 @@ root.unmount();
 이 함수는 주로 React 루트의 DOM 노드(또는 그 조상 노드)가 다른 코드에 의해 DOM에서 제거될 수 있는 경우에 유용합니다. 예를 들어 DOM에서 비활성 탭을 제거하는 jQuery 탭 패널을 상상해 보세요. 탭이 제거되면 그 안에 있는 모든 것(내부의 React 루트를 포함)이 DOM에서 제거됩니다. 이 경우 `root.unmount`를 호출하여 제거된 루트의 콘텐츠 관리를 "중지"하도록 React에 지시해야 합니다. 그렇지 않으면 제거된 루트 내부의 컴포넌트는 구독과 같은 전역 리소스를 정리하고 확보하는 법을 모르는 채로 있게 됩니다.
 
 `root.unmount`를 호출하면 루트에 있는 모든 컴포넌트가 마운트 해제되고, 트리상의 이벤트 핸들러나 State가 제거되며, 루트 DOM 노드에서 React가 "분리"됩니다.
-Calling `root.unmount` will unmount all the components in the root and "detach" React from the root DOM node, including removing any event handlers or state in the tree.
 
 #### 매개변수 {/*root-unmount-parameters*/}
 
@@ -316,9 +315,9 @@ export default function App() {
 
 이 방법은 처음엔 서버와 동일한 결과물을 렌더링하여 불일치 문제를 피하고, Hydration 후에 새로운 결과물이 동기적으로 렌더링됩니다.
 
-Use this approach when you want the client-rendered content to be different from the initial server-rendered HTML.
+클라이언트에서 렌더링하는 콘텐츠가 처음 서버에서 렌더링한 HTML과 달라야 할 때 이 방법을 사용하세요.
 
-If a component should render only in the browser, call [`use(browser())`](/reference/react/use#use-browser) instead of waiting for an Effect.
+컴포넌트를 브라우저에서만 렌더링해야 한다면, Effect를 기다리는 대신 [`use(browser())`](/reference/react/use#use-browser)를 호출하세요.
 
 <Pitfall>
 
