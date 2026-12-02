@@ -1955,7 +1955,7 @@ export async function updateQuantity(newName) {
 
 이것은 예상된 동작입니다. Transition 내에서의 액션은 실행 순서를 보장하지 않기 때문입니다. 일반적인 사용 사례에서는 React가 [`useActionState`](/reference/react/useActionState)나 [`<form>` actions](/reference/react-dom/components/form)과 같은 더 높은 수준의 추상화를 제공하여 순서를 처리해 줍니다. 고급 사용 사례에서는 이 문제를 처리하기 위해 자체적인 큐잉(queuing) 및 취소 로직을 구현해야 합니다.
 
-Example of `useActionState` handling execution order:
+`useActionState`로 실행 순서를 처리하는 예시입니다.
 
 <Sandpack>
 
