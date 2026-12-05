@@ -415,7 +415,7 @@
       "path": "/reference/dev-tools/react-performance-tracks"
     },
     {
-      "title": "React DevTools for agents",
+      "title": "에이전트를 위한 React DevTools",
       "path": "/reference/dev-tools/react-devtools-cdt-mcp",
       "version": "experimental"
     },
