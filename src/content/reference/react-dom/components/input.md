@@ -32,9 +32,9 @@ title: "<input>"
 
 `<input>`은 모든 [공통 엘리먼트 Props](/reference/react-dom/components/common#common-props)를 지원합니다.
 
-- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): A string or function. Overrides the parent `<form action>` for `type="submit"` and `type="image"`. When a URL is passed to `action` the form will behave like a standard HTML form. When a function is passed to `formAction` the function will handle the form submission. See [`<form action>`](/reference/react-dom/components/form#props).
+- [`formAction`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#formaction): 문자열 또는 함수 타입. `type="submit"`과 `type="image"`의 부모 `<form action>`을 덮어씁니다. URL을 `action`에 전달하면 폼은 표준 HTML 폼처럼 동작합니다. 함수를 `formAction`에 전달하면 해당 함수가 폼 제출을 처리합니다. [`<form action>`](/reference/react-dom/components/form#props)을 참고하세요.
 
-You can [make an input controlled](#controlling-an-input-with-a-state-variable) by passing one of these props:
+다음 Props 중 하나를 전달하면 [입력을 제어](#controlling-an-input-with-a-state-variable)할 수 있습니다.
 
 * [`checked`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#checked): 불리언 타입. 체크박스 입력 또는 라디오 버튼에서 선택 여부를 제어합니다.
 * [`value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement#value): 문자열 타입. 텍스트 입력의 경우 텍스트를 제어합니다. (라디오 버튼의 경우 폼 데이터를 지정합니다.)
