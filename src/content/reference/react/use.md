@@ -54,7 +54,7 @@ Promise와 함께 호출될 때 `use` API는 [`Suspense`](/reference/react/Suspe
 
 ### `use(browser())` {/*use-browser*/}
 
-Call `use` with the value returned by [`browser`](/reference/react-dom/browser) in a component that should only render in the browser:
+브라우저에서만 렌더링되어야 하는 컴포넌트에서 [`browser`](/reference/react-dom/browser)가 반환한 값으로 `use`를 호출하세요.
 
 ```js
 import { use } from 'react';
@@ -66,22 +66,22 @@ function BrowserOnly() {
 }
 ```
 
-During server rendering, the component calling `use(browser())` suspends and React includes the closest [`<Suspense>`](/reference/react/Suspense) boundary's fallback in the HTML. In the browser, `use(browser())` returns `undefined`, so the component renders normally.
+서버 렌더링 동안 `use(browser())`를 호출하는 컴포넌트는 일시 중단되고, React는 가장 가까운 [`<Suspense>`](/reference/react/Suspense) 경계의 폴백을 HTML에 포함합니다. 브라우저에서는 `use(browser())`가 `undefined`를 반환하므로 컴포넌트가 정상적으로 렌더링됩니다.
 
-[See an example below.](#rendering-a-component-only-in-the-browser)
+[아래 예시를 참고하세요.](#rendering-a-component-only-in-the-browser)
 
-#### Parameters {/*browser-parameters*/}
+#### 매개변수 {/*browser-parameters*/}
 
-* `browserValue`: The value returned by [`browser`](/reference/react-dom/browser).
+* `browserValue`: [`browser`](/reference/react-dom/browser)가 반환한 값입니다.
 
-#### Returns {/*browser-returns*/}
+#### 반환값 {/*browser-returns*/}
 
-`use(browser())` returns `undefined` in the browser.
+브라우저에서 `use(browser())`는 `undefined`를 반환합니다.
 
-#### Caveats {/*browser-caveats*/}
+#### 주의 사항 {/*browser-caveats*/}
 
-* The component calling `use(browser())` must be inside a `<Suspense>` boundary during server rendering. Without one, server rendering fails.
-* In a React Server Components app, `use(browser())` must be called from a [Client Component](/reference/rsc/use-client), not a [Server Component](/reference/rsc/server-components).
+* `use(browser())`를 호출하는 컴포넌트는 서버 렌더링 동안 `<Suspense>` 경계 내부에 있어야 합니다. 경계가 없으면 서버 렌더링이 실패합니다.
+* React 서버 컴포넌트 앱에서 `use(browser())`는 [서버 컴포넌트](/reference/rsc/server-components)가 아니라 [클라이언트 컴포넌트](/reference/rsc/use-client)에서 호출해야 합니다.
 
 ---
 
@@ -1280,11 +1280,11 @@ Promise의 <CodeStep step={1}>`catch`</CodeStep> 메서드를 사용하려면 Pr
 
 ## 브라우저 사용법 {/*usage-browser*/}
 
-### Rendering a component only in the browser {/*rendering-a-component-only-in-the-browser*/}
+### 브라우저에서만 컴포넌트 렌더링하기 {/*rendering-a-component-only-in-the-browser*/}
 
-Pass the value returned by [`browser`](/reference/react-dom/browser) to `use` inside a component that should only render in the browser.
+브라우저에서만 렌더링되어야 하는 컴포넌트 안에서 [`browser`](/reference/react-dom/browser)가 반환한 값을 `use`에 전달하세요.
 
-Click **Reload** to see the loading fallback in the initial HTML. After hydration, React displays the draft loaded from `localStorage`.
+초기 HTML에서 로딩 폴백을 보려면 **Reload**를 클릭하세요. 하이드레이션 이후 React는 `localStorage`에서 불러온 초안을 표시합니다.
 
 <Sandpack>
 
@@ -1362,7 +1362,7 @@ async function main(frame) {
   const stream = await renderToReadableStream(<Document />);
   await flushReadableStreamToFrame(stream, frame);
 
-  // Wait so both the fallback and hydrated content are visible.
+  // 폴백과 하이드레이션된 콘텐츠가 모두 보이도록 대기합니다.
   await new Promise(resolve => setTimeout(resolve, 1200));
   hydrateRoot(frame.contentDocument, <Document />);
 }
@@ -1428,7 +1428,7 @@ iframe {
 
 </Sandpack>
 
-During server rendering, `use(browser())` suspends the component and React includes the closest Suspense boundary's fallback in the HTML. In the browser, `use(browser())` returns `undefined` and the saved draft renders normally.
+서버 렌더링 동안 `use(browser())`는 컴포넌트를 일시 중단하고, React는 가장 가까운 Suspense 경계의 폴백을 HTML에 포함합니다. 브라우저에서는 `use(browser())`가 `undefined`를 반환하고, 저장된 초안이 정상적으로 렌더링됩니다.
 
 ---
 
