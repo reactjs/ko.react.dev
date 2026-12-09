@@ -106,7 +106,7 @@ View Transition 이벤트를 사용하면 [Web Animations API](https://developer
 
 #### 매개변수 {/*view-transition-event-arguments*/}
 
-각 이벤트는 두 개의 매개변수를 받습니다:
+각 이벤트는 두 개의 매개변수를 받습니다.
 
 - `instance`: View Transition [가상 요소](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#the_view_transition_process)에 접근할 수 있는 View Transition 인스턴스입니다.
   - `old`: `::view-transition-old` 가상 요소입니다.
@@ -116,7 +116,7 @@ View Transition 이벤트를 사용하면 [Web Animations API](https://developer
   - `imagePair`: `::view-transition-image-pair` 가상 요소입니다.
 - `types`: 애니메이션에 포함된 [Transition 타입](/reference/react/addTransitionType)의 `Array<string>`입니다. 지정된 타입이 없으면 빈 배열입니다.
 
-예를 들어, JavaScript를 사용해 애니메이션을 실행하는 `onEnter` 이벤트를 다음과 같이 정의할 수 있습니다.
+예를 들어 JavaScript를 사용해 애니메이션을 실행하는 `onEnter` 이벤트를 다음과 같이 정의할 수 있습니다.
 
 ```js
 <ViewTransition
