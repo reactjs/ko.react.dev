@@ -81,9 +81,9 @@ React는 내부적으로 `startViewTransition`을 자체적으로 호출하므�
 * `default`**(선택사항)**: 문자열 또는 객체. 다른 일치하는 활성화 프로퍼티가 없을 때 사용되는 [View Transition 클래스](#view-transition-class)입니다.
 * `name`**(선택사항)**: 문자열 또는 객체. 공유 엘리먼트 transition에 사용되는 View Transition의 이름입니다. 제공되지 않으면 React는 예상치 못한 애니메이션을 방지하기 위해 각 View Transition에 대해 고유한 이름을 사용합니다.
 
-### View Transition Event {/*view-transition-event*/}
+### View Transition 이벤트 {/*view-transition-event*/}
 
-View Transition Events allow you to control the animation with JavaScript using the [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API):
+View Transition 이벤트를 사용하면 [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API)를 통해 JavaScript로 애니메이션을 제어할 수 있습니다.
 
 ```js
 <ViewTransition
@@ -94,29 +94,29 @@ View Transition Events allow you to control the animation with JavaScript using 
 
 #### Props {/*view-transition-event-props*/}
 
-- **optional** `onEnter`: Called when an "enter" animation is triggered.
-- **optional** `onExit`: Called when an "exit" animation is triggered.
-- **optional** `onShare`: Called when a "share" animation is triggered.
-- **optional** `onUpdate`: Called when an "update" animation is triggered.
+- `onEnter`**(선택사항)**: "enter" 애니메이션이 트리거될 때 호출됩니다.
+- `onExit`**(선택사항)**: "exit" 애니메이션이 트리거될 때 호출됩니다.
+- `onShare`**(선택사항)**: "share" 애니메이션이 트리거될 때 호출됩니다.
+- `onUpdate`**(선택사항)**: "update" 애니메이션이 트리거될 때 호출됩니다.
 
 
-#### Caveats {/*view-transition-event-caveats*/}
-- Only one event fires per `<ViewTransition>` per Transition. `onShare` takes precedence over `onEnter` and `onExit`.
-- Each event should return a **cleanup function**. The cleanup function is called when the View Transition finishes, allowing you to cancel or cleanup any animations.
+#### 주의 사항 {/*view-transition-event-caveats*/}
+- 하나의 Transition당 각 `<ViewTransition>`에서는 하나의 이벤트만 발생합니다. `onShare`는 `onEnter`와 `onExit`보다 우선순위를 갖습니다.
+- 각 이벤트는 **클린업 함수**를 반환해야 합니다. 클린업 함수는 View Transition이 완료될 때 호출되며, 이를 통해 애니메이션을 취소하거나 정리할 수 있습니다.
 
-#### Arguments {/*view-transition-event-arguments*/}
+#### 매개변수 {/*view-transition-event-arguments*/}
 
-Each event receives two arguments:
+각 이벤트는 두 개의 매개변수를 받습니다:
 
-- `instance`: A View Transition instance that provides access to the view transition [pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#the_view_transition_process)
-  - `old`: The `::view-transition-old` pseudo-element.
-  - `new`: The `::view-transition-new` pseudo-element.
-  - `name`: The `view-transition-name` string for this boundary.
-  - `group`: The `::view-transition-group` pseudo-element.
-  - `imagePair`: The `::view-transition-image-pair` pseudo-element.
-- `types`: An `Array<string>` of [Transition Types](/reference/react/addTransitionType) included in the animation. Empty array if no types were specified.
+- `instance`: View Transition [가상 요소](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using#the_view_transition_process)에 접근할 수 있는 View Transition 인스턴스입니다.
+  - `old`: `::view-transition-old` 가상 요소입니다.
+  - `new`: `::view-transition-new` 가상 요소입니다.
+  - `name`: 이 경계의 `view-transition-name` 문자열입니다.
+  - `group`: `::view-transition-group` 가상 요소입니다.
+  - `imagePair`: `::view-transition-image-pair` 가상 요소입니다.
+- `types`: 애니메이션에 포함된 [Transition 타입](/reference/react/addTransitionType)의 `Array<string>`입니다. 지정된 타입이 없으면 빈 배열입니다.
 
-For example, you can define a `onEnter` event that drives the animation using JavaScript:
+예를 들어, JavaScript를 사용해 애니메이션을 실행하는 `onEnter` 이벤트를 다음과 같이 정의할 수 있습니다.
 
 ```js
 <ViewTransition
@@ -130,7 +130,7 @@ For example, you can define a `onEnter` event that drives the animation using Ja
 </ViewTransition>
 ```
 
-See [Animating with JavaScript](#animating-with-javascript) for more examples.
+더 많은 예시는 [JavaScript로 애니메이션 적용하기](#animating-with-javascript)를 참고하세요.
 
 ### View Transition 클래스 {/*view-transition-class*/}
 
@@ -387,7 +387,7 @@ function Item() {
 }
 ```
 
-This constraint prevents subtle bugs where too much or too little animates.
+이 제약 조건은 너무 많거나 너무 적은 요소에 애니메이션이 적용되는 미묘한 버그를 방지합니다.
 
 </Pitfall>
 
@@ -2118,7 +2118,7 @@ button:hover {
 
 ### `<ViewTransition>`이 활성화되지 않습니다 {/*my-viewtransition-is-not-activating*/}
 
-`<ViewTransition>` only activates if it is placed before any DOM node:
+`<ViewTransition>`은 다른 DOM 노드보다 앞에 배치되어야만 활성화됩니다.
 
 ```js [3, 5]
 function Component() {
