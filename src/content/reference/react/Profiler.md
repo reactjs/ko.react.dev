@@ -35,11 +35,9 @@ title: <Profiler>
 * `id`: 성능을 측정하는 UI 컴포넌트를 식별하기 위한 문자열입니다.
 * `onRender`: 프로파일링된 트리 내의 컴포넌트가 업데이트될 때마다 React가 호출하는 [`onRender` 콜백](#onrender-callback)입니다. 렌더링된 내용과 소요된 시간에 대한 정보를 받습니다.
 
-#### Caveats {/*caveats*/}
+#### 주의 사항 {/*caveats*/}
 
-* Profiling adds some additional overhead, so **it is disabled in the production build by default.** To opt into production profiling, you need to enable a [special production build with profiling enabled.](/reference/dev-tools/react-performance-tracks#using-profiling-builds)
-
-* 프로파일링은 추가적인 오버헤드를 더하기 때문에, **프로덕션 빌드에서는 기본적으로 비활성화 되어있습니다.** 프로덕션 프로파일링을 사용하려면, [프로파일링 기능이 활성화된 특수한 프로덕션 빌드](https://fb.me/react-profiling)를 사용해야 합니다.
+* 프로파일링은 추가적인 오버헤드를 더하기 때문에, **프로덕션 빌드에서는 기본적으로 비활성화 되어있습니다.** 프로덕션 프로파일링을 사용하려면, [프로파일링 기능이 활성화된 특수한 프로덕션 빌드](/reference/dev-tools/react-performance-tracks#using-profiling-builds)를 사용해야 합니다.
 ---
 
 ### `onRender` 콜백 {/*onrender-callback*/}
@@ -82,7 +80,7 @@ UI 컴포넌트를 식별하기 위한 `id` 문자열과 트리 내의 컴포넌
 
 <Pitfall>
 
-Profiling adds some additional overhead, so **it is disabled in the production build by default.** To opt into production profiling, you need to enable a [special production build with profiling enabled.](/reference/dev-tools/react-performance-tracks#using-profiling-builds)
+프로파일링은 추가적인 오버헤드를 더하기 때문에, **프로덕션 빌드에서는 기본적으로 비활성화 되어있습니다.** 프로덕션 프로파일링을 사용하려면, [프로파일링 기능이 활성화된 특수한 프로덕션 빌드](/reference/dev-tools/react-performance-tracks#using-profiling-builds)를 사용해야 합니다.
 
 </Pitfall>
 
@@ -90,8 +88,8 @@ Profiling adds some additional overhead, so **it is disabled in the production b
 
 `<Profiler>`는 프로그래밍 방식으로 측정값들을 모아줍니다. 상호작용할 수 있는 프로파일러를 찾고 있다면, [React 개발자 도구](/learn/react-developer-tools)의 프로파일러 탭을 사용해 보세요. 브라우저 확장 프로그램으로써 유사한 기능을 제공합니다.
 
-Components wrapped in `<Profiler>` will also be marked in the [Component tracks](/reference/dev-tools/react-performance-tracks#components) of React Performance tracks even in profiling builds.
-In development builds, all components are marked in the Components track regardless of whether they're wrapped in `<Profiler>`.
+`<Profiler>`로 감싼 컴포넌트는 프로파일링 빌드에서도 React Performance 트랙의 [컴포넌트 트랙](/reference/dev-tools/react-performance-tracks#components)에 표시됩니다.
+개발 빌드에서는 `<Profiler>`로 감쌌는지와 관계없이 모든 컴포넌트가 컴포넌트 트랙에 표시됩니다.
 
 </Note>
 
