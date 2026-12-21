@@ -2,7 +2,13 @@
 
 [![React Korea 디스코드 채널](https://img.shields.io/badge/discord-channel?style=for-the-badge&logo=discord&logoSize=100&label=React%20Korea&labelColor=%2323272F&color=%23149ECA)](https://discord.gg/YXdTyCh5KF)
 
+<<<<<<< HEAD
 ## 한국어 번역 정보
+=======
+React is a project of the [React Foundation](https://react.foundation/), hosted by the [Linux Foundation](https://www.linuxfoundation.org/).
+
+## Getting started
+>>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ### 가이드
 
