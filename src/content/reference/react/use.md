@@ -1146,7 +1146,7 @@ export default async function App() {
 
 <Pitfall>
 
-`use`는 `try`-`catch` 블록에서 호출할 수 없습니다. `try`-`catch` 블록 대신 [컴포넌트를 Error Boundary로 래핑]((#displaying-an-error-to-users-with-error-boundary))하거나, Promise의 [`catch` 메서드를 사용하여 대체 값을 제공해야 합니다.]((#providing-an-alternative-value-with-promise-catch))
+`use`는 `try`-`catch` 블록에서 호출할 수 없습니다. `try`-`catch` 블록 대신 [컴포넌트를 Error Boundary로 래핑](#displaying-an-error-to-users-with-error-boundary)하거나, Promise의 [`catch` 메서드를 사용하여 대체 값을 제공해야 합니다.](#providing-an-alternative-value-with-promise-catch)
 </Pitfall>
 
 #### Error Boundary를 사용하여 오류 표시하기 {/*displaying-an-error-to-users-with-error-boundary*/}
