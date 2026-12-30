@@ -32,7 +32,7 @@ title: "<textarea>"
 
 `<textarea>`는 모든 [공통 엘리먼트 Props](/reference/react-dom/components/common#common-props)를 지원합니다.
 
-[텍스트 영역을 제어](#controlling-a-select-box-with-a-state-variable)하려면 `value` Prop을 전달하세요.
+[텍스트 영역을 제어](#controlling-a-text-area-with-a-state-variable)하려면 `value` Prop을 전달하세요.
 
 * `value`: 문자열 타입. 텍스트 영역 내부의 텍스트를 제어합니다.
 
