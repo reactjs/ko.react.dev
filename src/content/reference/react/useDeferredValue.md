@@ -87,13 +87,9 @@ function SearchPage() {
 
 <Note>
 
-이 예시에서는 Suspense 지원 데이터 소스 중 하나를 사용한다고 가정합니다.
+이 예시에서는 [Suspense 경계를 활성화하는](/reference/react/Suspense#what-activates-a-suspense-boundary) 데이터 소스를 사용한다고 가정합니다. 예를 들어 [`use`](/reference/react/use)로 읽는 Promise가 여기에 해당합니다.
 
-- [Relay](https://relay.dev/docs/guided-tour/rendering/loading-states/)와 [Next.js](https://nextjs.org/docs/app/getting-started/fetching-data#with-suspense) 같이 Suspense를 지원하는 프레임워크로 데이터 가져오기.
-- [`lazy`](/reference/react/lazy)를 활용한 지연 로딩 컴포넌트.
-- [`use`](/reference/react/use)를 사용해서 Promise 값 읽기.
-
-[Suspense와 그 한계에 대해 자세히 알아보기](/reference/react/Suspense).
+[Suspense에 대해 자세히 알아보세요.](/reference/react/Suspense)
 
 </Note>
 
