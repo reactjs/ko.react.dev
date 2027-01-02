@@ -287,7 +287,7 @@ setPerson({
 });
 ```
 
-`...` [객체 전개](a-javascript-refresher#object-spread) 구문을 사용하면 모든 프로퍼티를 각각 복사하지 않아도 됩니다.
+`...` [객체 전개](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Operators/Spread_syntax#객체_리터럴에서의_전개) 구문을 사용하면 모든 프로퍼티를 각각 복사하지 않아도 됩니다.
 
 ```js
 setPerson({
