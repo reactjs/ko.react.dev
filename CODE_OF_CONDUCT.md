@@ -45,25 +45,15 @@
 
 ## 범위
 
-<<<<<<< HEAD
 이 행동 강령은 개인이 공개 영역에서 커뮤니티를 공식적으로 대표할 때를
 포함하여 모든 커뮤니티 영역에 적용된다.
 커뮤니티 대표의 예로 공식 이메일 주소 사용, 공식 소셜 미디어 계정을 통한 게시,
 온/오프라인 이벤트에서 임명된 대표자의 활동이 있다.
-=======
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported by following the
-[reporting instructions in React's Code of Conduct](https://github.com/react/react/blob/main/CODE_OF_CONDUCT.md#enforcement).
-All complaints will be reviewed and investigated and will result in a response that
-is deemed necessary and appropriate to the circumstances. The project team is
-obligated to maintain confidentiality with regard to the reporter of an incident.
-Further details of specific enforcement policies may be posted separately.
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ## 집행
 
 모욕적이거나 괴롭힘 또는 그 외 하지말아야 할 행동을 발견하면
-<opensource-conduct@fb.com>을 통해 집행 책임이 있는 커뮤니티 리더에게 보고한다.
+[React 행동 강령의 신고 안내](https://github.com/react/react/blob/main/CODE_OF_CONDUCT.md#enforcement)에 따라 집행 책임이 있는 커뮤니티 리더에게 보고한다.
 모든 불만사항은 신속하고 공정하게 검토되고 조사될 것이다.
 
 커뮤니티 리더는 사건의 보고자의 사생활과 안전을 존중할 의무가 있다.

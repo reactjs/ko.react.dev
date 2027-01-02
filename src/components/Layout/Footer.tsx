@@ -113,23 +113,13 @@ export function Footer() {
           <FooterLink isHeader={true}>더 보기</FooterLink>
           <FooterLink href="/blog">블로그</FooterLink>
           <FooterLink href="https://reactnative.dev/">React Native</FooterLink>
-<<<<<<< HEAD
-          <FooterLink href="https://opensource.facebook.com/legal/privacy">
+          <FooterLink href="https://lfprojects.org/policies/privacy-policy/">
             개인 정보 보호
           </FooterLink>
-          <FooterLink href="https://opensource.fb.com/legal/terms/">
-            약관
-=======
-          <FooterLink href="https://lfprojects.org/policies/privacy-policy/">
-            Privacy
-          </FooterLink>
           <FooterLink href="https://lfprojects.org/policies/terms-of-use/">
-            Terms
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
+            약관
           </FooterLink>
-          <FooterLink href="https://lfprojects.org/policies/">
-            Policies
-          </FooterLink>
+          <FooterLink href="https://lfprojects.org/policies/">정책</FooterLink>
           <div className="flex flex-row items-center mt-8 gap-x-2">
             <ExternalLink
               aria-label="React on Facebook"

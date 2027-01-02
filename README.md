@@ -2,13 +2,7 @@
 
 [![React Korea 디스코드 채널](https://img.shields.io/badge/discord-channel?style=for-the-badge&logo=discord&logoSize=100&label=React%20Korea&labelColor=%2323272F&color=%23149ECA)](https://discord.gg/YXdTyCh5KF)
 
-<<<<<<< HEAD
 ## 한국어 번역 정보
-=======
-React is a project of the [React Foundation](https://react.foundation/), hosted by the [Linux Foundation](https://www.linuxfoundation.org/).
-
-## Getting started
->>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ### 가이드
 
@@ -22,6 +16,8 @@ React is a project of the [React Foundation](https://react.foundation/), hosted 
 1. 마지막으로 [맞춤법 검사<sup>Spelling Check</sup>](https://nara-speller.co.kr/speller/)를 진행해주세요.
 
 이 저장소<sup>Repository</sup>는 [ko.react.dev](https://ko.react.dev/)의 소스 코드와 개발 문서를 포함하고 있습니다.
+
+React는 [Linux 재단<sup>Linux Foundation</sup>](https://www.linuxfoundation.org/)이 후원하는 [React 재단<sup>React Foundation</sup>](https://react.foundation/)의 프로젝트입니다.
 
 ## 시작하기
 
