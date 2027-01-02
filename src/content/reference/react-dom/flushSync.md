@@ -42,7 +42,6 @@ flushSync(() => {
 
 #### 매개변수 {/*parameters*/}
 
-
 * `callback`: 함수입니다. React는 즉시 콜백을 호출하고 콜백 내의 모든 업데이트를 동기적으로 처리합니다. 또한 보류 중인 업데이트나 Effect 또는 Effect 내부의 업데이트도 처리할 수 있습니다. `flushSync` 호출로 인해 업데이트가 중단되면 Fallback이 다시 표시될 수 있습니다.
 
 #### 반환값 {/*returns*/}
