@@ -46,7 +46,7 @@ script: "<script>"
 * `integrity`: 문자열. 스크립트의 암호화 해시로, [진위성을 검증](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity)합니다.
 * `noModule`: 불리언 값. ES 모듈을 지원하는 브라우저에서 스크립트를 비활성화합니다. ES 모듈을 지원하지 않는 브라우저에 대한 대체 스크립트를 허용합니다.
 * `nonce`: 문자열. 엄격한 콘텐츠 보안 정책을 사용할 때 [리소스를 허용하기 위해](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/nonce) 사용하는 암호화된 nonce입니다.
-* `referrer`: 문자열. 스크립트를 가져오고 스크립트가 다시 가져온 리소스를 가져올 때 보낼 [Referer 헤더를 지정합니다.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#referrerpolicy)
+* `referrerPolicy`: 문자열. 스크립트와 스크립트가 불러오는 모듈을 가져올 때 사용할 [Referrer 정책](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script#referrerpolicy)을 지정합니다.
 * `type`: 문자열. 스크립트가 [전통적인 스크립트, ES 모듈 또는 import 맵](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type)인지를 나타냅니다.
 
 React의 [스크립트 특수 처리](#special-rendering-behavior)를 비활성화하는 속성들:
@@ -109,6 +109,8 @@ export default function Page() {
 
 <Note>
 스크립트를 사용하려는 경우, [`preinit`](/reference/react-dom/preinit) 함수를 호출하는 것이 유리할 수 있습니다. 이 함수를 호출하면 `<script>` 컴포넌트를 그냥 렌더링하는 것보다 브라우저가 스크립트를 더 빨리 가져오도록 할 수 있습니다. 예를 들어 [HTTP Early Hints 응답](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/103)을 통해 스크립트를 더 빨리 가져올 수 있습니다.
+
+`referrerPolicy`를 설정해야 한다면 해당 스크립트에는 `preinit`을 사용하지 마세요. 같은 URL에 대해 `preinit`을 먼저 호출하면 `<script>`에 설정한 정책이 적용되지 않은 채 스크립트를 가져오기 시작할 수 있습니다.
 </Note>
 
 ### 인라인 스크립트 렌더링 {/*rendering-an-inline-script*/}

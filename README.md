@@ -17,6 +17,8 @@
 
 이 저장소<sup>Repository</sup>는 [ko.react.dev](https://ko.react.dev/)의 소스 코드와 개발 문서를 포함하고 있습니다.
 
+React는 [Linux 재단<sup>Linux Foundation</sup>](https://www.linuxfoundation.org/)이 후원하는 [React 재단<sup>React Foundation</sup>](https://react.foundation/)의 프로젝트입니다.
+
 ## 시작하기
 
 ### 사전 준비

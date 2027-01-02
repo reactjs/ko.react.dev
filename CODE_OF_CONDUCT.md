@@ -53,7 +53,7 @@
 ## 집행
 
 모욕적이거나 괴롭힘 또는 그 외 하지말아야 할 행동을 발견하면
-<opensource-conduct@fb.com>을 통해 집행 책임이 있는 커뮤니티 리더에게 보고한다.
+[React 행동 강령의 신고 안내](https://github.com/react/react/blob/main/CODE_OF_CONDUCT.md#enforcement)에 따라 집행 책임이 있는 커뮤니티 리더에게 보고한다.
 모든 불만사항은 신속하고 공정하게 검토되고 조사될 것이다.
 
 커뮤니티 리더는 사건의 보고자의 사생활과 안전을 존중할 의무가 있다.
