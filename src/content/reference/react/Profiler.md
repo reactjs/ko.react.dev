@@ -37,7 +37,8 @@ title: <Profiler>
 
 #### 주의 사항 {/*caveats*/}
 
-* 프로파일링은 추가적인 오버헤드를 더하기 때문에, **프로덕션 빌드에서는 기본적으로 비활성화 되어있습니다.** 프로덕션 프로파일링을 사용하려면, [프로파일링 기능이 활성화된 특수한 프로덕션 빌드](/reference/dev-tools/react-performance-tracks#using-profiling-builds)를 사용해야 합니다.
+* 프로파일링은 추가적인 오버헤드를 더하기 때문에 **프로덕션 빌드에서는 기본적으로 비활성화되어 있습니다.** 프로덕션 프로파일링을 사용하려면 [프로파일링 기능이 활성화된 특수한 프로덕션 빌드](/reference/dev-tools/react-performance-tracks#using-profiling-builds)를 사용해야 합니다.
+
 ---
 
 ### `onRender` 콜백 {/*onrender-callback*/}
@@ -80,7 +81,7 @@ UI 컴포넌트를 식별하기 위한 `id` 문자열과 트리 내의 컴포넌
 
 <Pitfall>
 
-프로파일링은 추가적인 오버헤드를 더하기 때문에, **프로덕션 빌드에서는 기본적으로 비활성화 되어있습니다.** 프로덕션 프로파일링을 사용하려면, [프로파일링 기능이 활성화된 특수한 프로덕션 빌드](/reference/dev-tools/react-performance-tracks#using-profiling-builds)를 사용해야 합니다.
+프로파일링은 추가적인 오버헤드를 더하기 때문에 **프로덕션 빌드에서는 기본적으로 비활성화되어 있습니다.** 프로덕션 프로파일링을 사용하려면 [프로파일링 기능이 활성화된 특수한 프로덕션 빌드](/reference/dev-tools/react-performance-tracks#using-profiling-builds)를 사용해야 합니다.
 
 </Pitfall>
 

@@ -98,6 +98,7 @@ root.unmount();
 
 `root.unmount`를 호출하면 루트에 있는 모든 컴포넌트가 마운트 해제되고, 트리상의 이벤트 핸들러나 State가 제거되며, 루트 DOM 노드에서 React가 "분리"됩니다.
 
+
 #### 매개변수 {/*root-unmount-parameters*/}
 
 `root.unmount`는 매개변수를 받지 않습니다.
@@ -317,7 +318,7 @@ export default function App() {
 
 클라이언트에서 렌더링하는 콘텐츠가 처음 서버에서 렌더링한 HTML과 달라야 할 때 이 방법을 사용하세요.
 
-컴포넌트를 브라우저에서만 렌더링해야 한다면, Effect를 기다리는 대신 [`use(browser())`](/reference/react/use#use-browser)를 호출하세요.
+컴포넌트를 브라우저에서만 렌더링해야 한다면 Effect를 기다리는 대신 [`use(browser())`](/reference/react/use#use-browser)를 호출하세요.
 
 <Pitfall>
 
