@@ -4,7 +4,11 @@ React 문서 기여에 관심을 가져주셔서 감사합니다!
 
 ## 행동 강령
 
+<<<<<<< HEAD
 페이스북<sup>Facebook</sup>은 프로젝트 참가자가 준수해야 하는 행동 강령을 채택했습니다. [전문을 읽어보세요](https://code.facebook.com/codeofconduct). 어떤 행동이 허용되고 허용되지 않는지 확인할 수 있습니다.
+=======
+We expect all project participants to follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 ## 기술 문서 작성 팁
 
