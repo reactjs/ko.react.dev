@@ -54,7 +54,7 @@ Promise와 함께 호출될 때 `use` API는 [`Suspense`](/reference/react/Suspe
 
 ### `use(browser())` {/*use-browser*/}
 
-브라우저에서만 렌더링되어야 하는 컴포넌트에서 [`browser`](/reference/react-dom/browser)가 반환한 값으로 `use`를 호출하세요.
+브라우저에서만 렌더링해야 하는 컴포넌트에서 [`browser`](/reference/react-dom/browser)가 반환한 값으로 `use`를 호출하세요.
 
 ```js
 import { use } from 'react';
@@ -1282,7 +1282,7 @@ Promise의 <CodeStep step={1}>`catch`</CodeStep> 메서드를 사용하려면 Pr
 
 ### 브라우저에서만 컴포넌트 렌더링하기 {/*rendering-a-component-only-in-the-browser*/}
 
-브라우저에서만 렌더링되어야 하는 컴포넌트 안에서 [`browser`](/reference/react-dom/browser)가 반환한 값을 `use`에 전달하세요.
+브라우저에서만 렌더링해야 하는 컴포넌트 안에서 [`browser`](/reference/react-dom/browser)가 반환한 값을 `use`에 전달하세요.
 
 초기 HTML에서 로딩 폴백을 보려면 **Reload**를 클릭하세요. 하이드레이션 이후 React는 `localStorage`에서 불러온 초안을 표시합니다.
 
