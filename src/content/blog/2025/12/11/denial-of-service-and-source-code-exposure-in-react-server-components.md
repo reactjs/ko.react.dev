@@ -1,202 +1,202 @@
 ---
-title: "Denial of Service and Source Code Exposure in React Server Components"
-author: The React Team
+title: "React Server Components의 서비스 거부(DoS) 및 소스 코드 노출 취약점"
+author: React 팀
 date: 2025/12/11
-description: Security researchers have found and disclosed two additional vulnerabilities in React Server Components while attempting to exploit the patches in last week’s critical vulnerability. High vulnerability Denial of Service (CVE-2025-55184), and medium vulnerability Source Code Exposure (CVE-2025-55183)
+description: 보안 연구원들이 지난주의 심각한 취약점 패치를 분석하던 중 React Server Components에서 두 가지 추가 취약점을 발견하여 공개했습니다. 높음 심각도의 서비스 거부(CVE-2025-55184)와 중간 심각도의 소스 코드 노출(CVE-2025-55183) 취약점입니다.
 
 
 ---
 
-December 11, 2025 by [The React Team](/community/team)
+2025년 12월 11일, [React 팀](/community/team)
 
-_Updated January 26, 2026._
+_2026년 1월 26일 업데이트됨._
 
 ---
 
 <Intro>
 
-Security researchers have found and disclosed two additional vulnerabilities in React Server Components while attempting to exploit the patches in last week’s critical vulnerability.
+보안 연구원들이 지난주의 심각한 취약점 패치를 분석하던 중 React Server Components에서 두 가지 추가 취약점을 발견하여 공개했습니다.
 
-**These new vulnerabilities do not allow for Remote Code Execution.** The patch for React2Shell remains effective at mitigating the Remote Code Execution exploit.
+**이번 새로운 취약점들은 원격 코드 실행을 허용하지 않습니다.** React2Shell 패치는 원격 코드 실행 악용을 완화하는 데 여전히 유효합니다.
 
 </Intro>
 
 ---
 
-The new vulnerabilities are disclosed as:
+새롭게 공개된 취약점은 다음과 같습니다.
 
-- **Denial of Service - High Severity**: [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184), [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779), and [CVE-2026-23864](https://www.cve.org/CVERecord?id=CVE-2026-23864) (CVSS 7.5)
-- **Source Code Exposure - Medium Severity**: [CVE-2025-55183](https://www.cve.org/CVERecord?id=CVE-2025-55183) (CVSS 5.3)
+- **서비스 거부 - 높음 심각도**: [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184), [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779), [CVE-2026-23864](https://www.cve.org/CVERecord?id=CVE-2026-23864) (CVSS 7.5)
+- **소스 코드 노출 - 중간 심각도**: [CVE-2025-55183](https://www.cve.org/CVERecord?id=CVE-2025-55183) (CVSS 5.3)
 
-We recommend upgrading immediately due to the severity of the newly disclosed vulnerabilities.
+새로 공개된 취약점의 심각도를 고려해 즉시 업그레이드하는 것을 권장합니다.
 
 <Note>
 
-#### The patches published earlier are vulnerable. {/*the-patches-published-earlier-are-vulnerable*/}
+#### 앞서 공개된 패치에도 취약점이 남아 있습니다. {/*the-patches-published-earlier-are-vulnerable*/}
 
-If you already updated for the previous vulnerabilities, you will need to update again.
+이전 취약점에 대응해 이미 업데이트했더라도 다시 업데이트해야 합니다.
 
-If you updated to 19.0.3, 19.1.4, and 19.2.3, [these are incomplete](#additional-fix-published), and you will need to update again.
+19.0.3, 19.1.4, 19.2.3 버전으로 업데이트했다면 [해당 패치는 불완전하므로](#additional-fix-published) 다시 업데이트해야 합니다.
 
-Please see [the instructions in the previous post](/blog/2025/12/03/critical-security-vulnerability-in-react-server-components#update-instructions) for upgrade steps.
+업그레이드 단계는 [이전 글의 안내](/blog/2025/12/03/critical-security-vulnerability-in-react-server-components#update-instructions)를 참고하세요.
 
 -----
 
-_Updated January 26, 2026._
+_2026년 1월 26일 업데이트됨._
 
 </Note>
 
-Further details of these vulnerabilities will be provided after the rollout of the fixes are complete.
+이 취약점들에 대한 자세한 내용은 수정 사항 배포가 완료된 후 공개될 예정입니다.
 
-## Immediate Action Required {/*immediate-action-required*/}
+## 즉각적인 조치 필요 {/*immediate-action-required*/}
 
-These vulnerabilities are present in the same packages and versions as [CVE-2025-55182](/blog/2025/12/03/critical-security-vulnerability-in-react-server-components).
+이 취약점들은 [CVE-2025-55182](/blog/2025/12/03/critical-security-vulnerability-in-react-server-components)와 동일한 패키지 및 버전에서 발생합니다.
 
-This includes 19.0.0, 19.0.1, 19.0.2, 19.0.3, 19.1.0, 19.1.1, 19.1.2, 19.1.3, 19.2.0, 19.2.1, 19.2.2, and 19.2.3 of:
+대상에는 다음 패키지의 19.0.0, 19.0.1, 19.0.2, 19.0.3, 19.1.0, 19.1.1, 19.1.2, 19.1.3, 19.2.0, 19.2.1, 19.2.2, 19.2.3 버전이 포함됩니다.
 
 * [react-server-dom-webpack](https://www.npmjs.com/package/react-server-dom-webpack)
 * [react-server-dom-parcel](https://www.npmjs.com/package/react-server-dom-parcel)
 * [react-server-dom-turbopack](https://www.npmjs.com/package/react-server-dom-turbopack?activeTab=readme)
 
-Fixes were backported to versions 19.0.4, 19.1.5, and 19.2.4. If you are using any of the above packages please upgrade to any of the fixed versions immediately.
+수정 사항은 19.0.4, 19.1.5, 19.2.4 버전에 백포트되었습니다. 위 패키지 중 하나라도 사용하고 있다면 즉시 수정된 버전으로 업그레이드하세요.
 
-As before, if your app’s React code does not use a server, your app is not affected by these vulnerabilities. If your app does not use a framework, bundler, or bundler plugin that supports React Server Components, your app is not affected by these vulnerabilities.
+이전과 마찬가지로, 앱의 React 코드가 서버를 사용하지 않는다면 이 취약점의 영향을 받지 않습니다. 앱이 React Server Components를 지원하는 프레임워크, 번들러, 번들러 플러그인을 사용하지 않는다면 이 취약점의 영향을 받지 않습니다.
 
 <Note>
 
-#### It’s common for critical CVEs to uncover follow‑up vulnerabilities. {/*its-common-for-critical-cves-to-uncover-followup-vulnerabilities*/}
+#### 심각한 CVE가 후속 취약점 발견으로 이어지는 일은 흔합니다. {/*its-common-for-critical-cves-to-uncover-followup-vulnerabilities*/}
 
-When a critical vulnerability is disclosed, researchers scrutinize adjacent code paths looking for variant exploit techniques to test whether the initial mitigation can be bypassed.
+심각한 취약점이 공개되면 보안 연구원들은 초기 완화 조치를 우회할 수 있는지 시험하기 위해 인접 코드 경로를 집중적으로 점검하며 변종 공격 기법을 찾습니다.
 
-This pattern shows up across the industry, not just in JavaScript. For example, after [Log4Shell](https://nvd.nist.gov/vuln/detail/cve-2021-44228), additional CVEs ([1](https://nvd.nist.gov/vuln/detail/cve-2021-45046), [2](https://nvd.nist.gov/vuln/detail/cve-2021-45105)) were reported as the community probed the original fix.
+이러한 양상은 JavaScript뿐만 아니라 업계 전반에서 나타납니다. 예를 들어 [Log4Shell](https://nvd.nist.gov/vuln/detail/cve-2021-44228) 이후에도 커뮤니티가 기존 수정 사항을 검증하는 과정에서 추가 CVE([1](https://nvd.nist.gov/vuln/detail/cve-2021-45046), [2](https://nvd.nist.gov/vuln/detail/cve-2021-45105))가 보고되었습니다.
 
-Additional disclosures can be frustrating, but they are generally a sign of a healthy response cycle.
+추가 공개가 부담스러울 수는 있지만, 이는 대체로 건강한 대응 주기가 작동하고 있다는 신호입니다.
 
 </Note>
 
-### Affected frameworks and bundlers {/*affected-frameworks-and-bundlers*/}
+### 영향을 받는 프레임워크와 번들러 {/*affected-frameworks-and-bundlers*/}
 
-Some React frameworks and bundlers depended on, had peer dependencies for, or included the vulnerable React packages. The following React frameworks & bundlers are affected: [next](https://www.npmjs.com/package/next), [react-router](https://www.npmjs.com/package/react-router), [waku](https://www.npmjs.com/package/waku), [@parcel/rsc](https://www.npmjs.com/package/@parcel/rsc), [@vitejs/plugin-rsc](https://www.npmjs.com/package/@vitejs/plugin-rsc), and [rwsdk](https://www.npmjs.com/package/rwsdk).
+일부 React 프레임워크와 번들러는 취약한 React 패키지에 의존하거나, 피어 의존성으로 두거나, 패키지 자체에 포함하고 있었습니다. 영향을 받는 React 프레임워크와 번들러는 다음과 같습니다. [next](https://www.npmjs.com/package/next), [react-router](https://www.npmjs.com/package/react-router), [waku](https://www.npmjs.com/package/waku), [@parcel/rsc](https://www.npmjs.com/package/@parcel/rsc), [@vitejs/plugin-rsc](https://www.npmjs.com/package/@vitejs/plugin-rsc), [rwsdk](https://www.npmjs.com/package/rwsdk).
 
-Please see [the instructions in the previous post](/blog/2025/12/03/critical-security-vulnerability-in-react-server-components#update-instructions) for upgrade steps.
+업그레이드 단계는 [이전 글의 안내](/blog/2025/12/03/critical-security-vulnerability-in-react-server-components#update-instructions)를 참고하세요.
 
-### Hosting Provider Mitigations {/*hosting-provider-mitigations*/}
+### 호스팅 제공업체의 완화 조치 {/*hosting-provider-mitigations*/}
 
-As before, we have worked with a number of hosting providers to apply temporary mitigations.
+이전과 마찬가지로 여러 호스팅 제공업체와 협력해 임시 완화 조치를 적용했습니다.
 
-You should not depend on these to secure your app, and still update immediately.
+앱 보안을 이 조치에만 의존해서는 안 되며, 여전히 즉시 업데이트해야 합니다.
 
 ### React Native {/*react-native*/}
 
-For React Native users not using a monorepo or `react-dom`, your `react` version should be pinned in your `package.json`, and there are no additional steps needed.
+모노레포나 `react-dom`을 사용하지 않는 React Native 사용자의 경우 `package.json`에 `react` 버전이 고정되어 있을 것이므로 별도의 추가 조치가 필요하지 않습니다.
 
-If you are using React Native in a monorepo, you should update _only_ the impacted packages if they are installed:
+모노레포 환경에서 React Native를 사용하고 있다면 영향받는 패키지가 설치되어 있는 경우 해당 패키지_만_ 업데이트해야 합니다.
 
 - `react-server-dom-webpack`
 - `react-server-dom-parcel`
 - `react-server-dom-turbopack`
 
-This is required to mitigate the security advisories, but you do not need to update `react` and `react-dom` so this will not cause the version mismatch error in React Native.
+이는 보안 권고 사항을 완화하기 위해 필요하지만 `react`와 `react-dom`까지 업데이트할 필요는 없으므로 React Native에서 버전 불일치 오류가 발생하지 않습니다.
 
-See [this issue](https://github.com/react/react-native/issues/54772#issuecomment-3617929832) for more information.
+자세한 내용은 [이 이슈](https://github.com/react/react-native/issues/54772#issuecomment-3617929832)를 참고하세요.
 
 ---
 
-## High Severity: Multiple Denial of Service {/*high-severity-multiple-denial-of-service*/}
+## 높음 심각도: 다중 서비스 거부 {/*high-severity-multiple-denial-of-service*/}
 
-**CVEs:** [CVE-2026-23864](https://www.cve.org/CVERecord?id=CVE-2026-23864)
-**Base Score:** 7.5 (High)
-**Date**: January 26, 2026
+**CVE:** [CVE-2026-23864](https://www.cve.org/CVERecord?id=CVE-2026-23864)
+**기본 점수:** 7.5 (높음)
+**날짜:** 2026년 1월 26일
 
-Security researchers discovered additional DoS vulnerabilities still exist in React Server Components.
+보안 연구원들은 React Server Components에 추가적인 서비스 거부(DoS) 취약점이 여전히 존재한다는 사실을 발견했습니다.
 
-The vulnerabilities are triggered by sending specially crafted HTTP requests to Server Function endpoints, and could lead to server crashes, out-of-memory exceptions or excessive CPU usage; depending on the vulnerable code path being exercised, the application configuration and application code.
+이 취약점들은 서버 함수 엔드포인트에 특수하게 조작된 HTTP 요청을 전송할 때 트리거되며, 실행되는 취약한 코드 경로와 애플리케이션 설정 및 애플리케이션 코드에 따라 서버 충돌, 메모리 부족(OOM) 예외, 또는 과도한 CPU 사용량을 유발할 수 있습니다.
 
-The patches published January 26th mitigate these DoS vulnerabilities.
+1월 26일에 배포된 패치는 이러한 서비스 거부 취약점을 완화합니다.
 
 <Note>
 
-#### Additional fixes published {/*additional-fix-published*/}
+#### 추가 수정 사항 배포됨 {/*additional-fix-published*/}
 
-The original fix addressing the DoS in [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184) was incomplete.
+[CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184)의 서비스 거부 취약점을 해결하려던 초기 수정 사항은 불완전했습니다.
 
-This left previous versions vulnerable. Versions 19.0.4, 19.1.5, 19.2.4 are safe.
+그로 인해 이전 버전들도 취약한 상태로 남아 있었습니다. 19.0.4, 19.1.5, 19.2.4 버전은 안전합니다.
 
 -----
 
-_Updated January 26, 2026._
+_2026년 1월 26일 업데이트됨._
 
 </Note>
 
 ---
 
-## High Severity: Denial of Service {/*high-severity-denial-of-service*/}
+## 높음 심각도: 서비스 거부 {/*high-severity-denial-of-service*/}
 
-**CVEs:** [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184) and [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779)
-**Base Score:** 7.5 (High)
+**CVE:** [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184) 및 [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779)
+**기본 점수:** 7.5 (높음)
 
-Security researchers have discovered that a malicious HTTP request can be crafted and sent to any Server Functions endpoint that, when deserialized by React, can cause an infinite loop that hangs the server process and consumes CPU. Even if your app does not implement any React Server Function endpoints it may still be vulnerable if your app supports React Server Components.
+보안 연구원들은 임의의 서버 함수 엔드포인트로 악의적인 HTTP 요청을 만들어 전송하면 React가 이를 역직렬화하는 과정에서 무한 루프에 빠져 서버 프로세스가 멈추고 CPU를 소모하게 만들 수 있음을 발견했습니다. 앱에서 React 서버 함수 엔드포인트를 구현하지 않았더라도 React Server Components를 지원한다면 여전히 취약할 수 있습니다.
 
-This creates a vulnerability vector where an attacker may be able to deny users from accessing the product, and potentially have a performance impact on the server environment.
+이로 인해 공격자가 사용자의 제품 접근을 차단하거나 서버 환경의 성능에 영향을 줄 수 있는 취약점 경로가 만들어집니다.
 
-The patches published today mitigate by preventing the infinite loop.
+오늘 배포된 패치는 무한 루프를 방지해 이 문제를 완화합니다.
 
-## Medium Severity: Source Code Exposure {/*low-severity-source-code-exposure*/}
+## 중간 심각도: 소스 코드 노출 {/*low-severity-source-code-exposure*/}
 
 **CVE:** [CVE-2025-55183](https://www.cve.org/CVERecord?id=CVE-2025-55183)
-**Base Score**: 5.3 (Medium)
+**기본 점수:** 5.3 (중간)
 
-A security researcher has discovered that a malicious HTTP request sent to a vulnerable Server Function may unsafely return the source code of any Server Function. Exploitation requires the existence of a Server Function which explicitly or implicitly exposes a stringified argument:
+한 보안 연구원은 취약한 서버 함수에 악의적인 HTTP 요청을 보내면 모든 서버 함수의 소스 코드가 안전하지 않게 반환될 수 있음을 발견했습니다. 이를 악용하려면 문자열로 변환된 인수를 명시적 또는 암묵적으로 노출하는 서버 함수가 존재해야 합니다.
 
 ```javascript
 'use server';
 
 export async function serverFunction(name) {
   const conn = db.createConnection('SECRET KEY');
-  const user = await conn.createUser(name); // implicitly stringified, leaked in db
+  const user = await conn.createUser(name); // 암묵적으로 문자열화되어 db에 유출됨
 
   return {
    id: user.id,
-   message: `Hello, ${name}!` // explicitly stringified, leaked in reply
+   message: `Hello, ${name}!` // 명시적으로 문자열화되어 응답에 유출됨
   }}
 ```
 
-An attacker may be able to leak the following:
+공격자는 다음과 같은 내용을 유출할 수 있습니다.
 
 ```txt
 0:{"a":"$@1","f":"","b":"Wy43RxUKdxmr5iuBzJ1pN"}
 1:{"id":"tva1sfodwq","message":"Hello, async function(a){console.log(\"serverFunction\");let b=i.createConnection(\"SECRET KEY\");return{id:(await b.createUser(a)).id,message:`Hello, ${a}!`}}!"}
 ```
 
-The patches published today prevent stringifying the Server Function source code.
+오늘 배포된 패치는 서버 함수 소스 코드가 문자열로 변환되는 것을 방지합니다.
 
 <Note>
 
-#### Only secrets in source code may be exposed. {/*only-secrets-in-source-code-may-be-exposed*/}
+#### 소스 코드에 포함된 비밀 값만 노출될 수 있습니다. {/*only-secrets-in-source-code-may-be-exposed*/}
 
-Secrets hardcoded in source code may be exposed, but runtime secrets such as `process.env.SECRET` are not affected.
+소스 코드에 하드코딩된 비밀 값은 노출될 수 있지만, `process.env.SECRET`과 같은 런타임 비밀 값은 영향을 받지 않습니다.
 
-The scope of the exposed code is limited to the code inside the Server Function, which may include other functions depending on the amount of inlining your bundler provides.
+노출되는 코드의 범위는 서버 함수 내부 코드로 제한되지만, 번들러가 인라인 처리를 얼마나 수행하느냐에 따라 다른 함수가 포함될 수도 있습니다.
 
-Always verify against production bundles.
+항상 프로덕션 번들을 기준으로 검증하세요.
 
 </Note>
 
 ---
 
-## Timeline {/*timeline*/}
-* **December 3rd**: Leak reported to Vercel and [Meta Bug Bounty](https://bugbounty.meta.com/) by [Andrew MacPherson](https://github.com/AndrewMohawk).
-* **December 4th**: Initial DoS reported to [Meta Bug Bounty](https://bugbounty.meta.com/) by [RyotaK](https://ryotak.net).
-* **December 6th**: Both issues confirmed by the React team, and the team began investigating.
-* **December 7th**: Initial fixes created and the React team began verifying and planning new patch.
-* **December 8th**: Affected hosting providers and open source projects notified.
-* **December 10th**: Hosting provider mitigations in place and patches verified.
-* **December 11th**: Additional DoS reported to [Meta Bug Bounty](https://bugbounty.meta.com/) by Shinsaku Nomura.
-* **December 11th**: Patches published and publicly disclosed as [CVE-2025-55183](https://www.cve.org/CVERecord?id=CVE-2025-55183) and [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184).
-* **December 11th**: Missing DoS case found internally, patched and publicly disclosed as [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779).
-* **January 26th**: Additional DoS cases found, patched, and publicly disclosed as [CVE-2026-23864](https://www.cve.org/CVERecord?id=CVE-2026-23864).
+## 타임라인 {/*timeline*/}
+* **12월 3일**: [Andrew MacPherson](https://github.com/AndrewMohawk)이 Vercel과 [Meta 버그 바운티](https://bugbounty.meta.com/)에 소스 코드 노출 취약점을 제보함.
+* **12월 4일**: [RyotaK](https://ryotak.net)이 [Meta 버그 바운티](https://bugbounty.meta.com/)에 초기 서비스 거부 취약점을 제보함.
+* **12월 6일**: React 팀이 두 문제를 모두 확인하고 조사를 시작함.
+* **12월 7일**: 초기 수정 사항을 작성하고 React 팀이 새로운 패치를 검증 및 계획하기 시작함.
+* **12월 8일**: 영향을 받는 호스팅 제공업체와 오픈소스 프로젝트에 알림.
+* **12월 10일**: 호스팅 제공업체의 완화 조치가 적용되고 패치 검증이 완료됨.
+* **12월 11일**: Shinsaku Nomura가 [Meta 버그 바운티](https://bugbounty.meta.com/)에 추가 서비스 거부 취약점을 제보함.
+* **12월 11일**: 패치가 배포되고 [CVE-2025-55183](https://www.cve.org/CVERecord?id=CVE-2025-55183) 및 [CVE-2025-55184](https://www.cve.org/CVERecord?id=CVE-2025-55184)로 공개됨.
+* **12월 11일**: 내부적으로 누락된 서비스 거부 사례를 추가로 발견해 패치하고 [CVE-2025-67779](https://www.cve.org/CVERecord?id=CVE-2025-67779)로 공개됨.
+* **1월 26일**: 추가 서비스 거부 사례가 발견되어 패치하고 [CVE-2026-23864](https://www.cve.org/CVERecord?id=CVE-2026-23864)로 공개됨.
 ---
 
-## Attribution {/*attribution*/}
+## 감사 인사 {/*attribution*/}
 
-Thank you to [Andrew MacPherson (AndrewMohawk)](https://github.com/AndrewMohawk) for reporting the Source Code Exposure, [RyotaK](https://ryotak.net) from GMO Flatt Security Inc and Shinsaku Nomura of Bitforest Co., Ltd. for reporting the Denial of Service vulnerabilities. Thank you to [Mufeed VH](https://x.com/mufeedvh) from [Winfunc Research](https://winfunc.com), [Joachim Viide](https://jviide.iki.fi), [RyotaK](https://ryotak.net) from [GMO Flatt Security Inc](https://flatt.tech/en/) and Xiangwei Zhang of Tencent Security YUNDING LAB for reporting the additional DoS vulnerabilities.
+소스 코드 노출 취약점을 제보한 [Andrew MacPherson(AndrewMohawk)](https://github.com/AndrewMohawk)과 서비스 거부 취약점을 제보한 GMO Flatt Security Inc의 [RyotaK](https://ryotak.net), Bitforest Co., Ltd.의 Shinsaku Nomura에게 감사드립니다. 추가 서비스 거부 취약점을 제보한 [Winfunc Research](https://winfunc.com)의 [Mufeed VH](https://x.com/mufeedvh), [Joachim Viide](https://jviide.iki.fi), [GMO Flatt Security Inc](https://flatt.tech/en/)의 [RyotaK](https://ryotak.net), Tencent Security YUNDING LAB의 Xiangwei Zhang에게도 감사드립니다.
