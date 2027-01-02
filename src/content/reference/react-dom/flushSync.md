@@ -42,6 +42,7 @@ flushSync(() => {
 
 #### 매개변수 {/*parameters*/}
 
+
 * `callback`: 함수입니다. React는 즉시 콜백을 호출하고 콜백 내의 모든 업데이트를 동기적으로 처리합니다. 또한 보류 중인 업데이트나 Effect 또는 Effect 내부의 업데이트도 처리할 수 있습니다. `flushSync` 호출로 인해 업데이트가 중단되면 Fallback이 다시 표시될 수 있습니다.
 
 #### 반환값 {/*returns*/}
@@ -67,7 +68,7 @@ flushSync(() => {
 flushSync(() => {
   setSomething(123);
 });
-// By this line, the DOM is updated.
+// 이 줄에 도달하면 DOM이 업데이트되어 있습니다.
 ```
 
 이렇게 함으로써 React가 DOM을 이미 업데이트한 후에 다음 줄의 코드를 실행하는 것을 보장합니다.
@@ -78,7 +79,7 @@ flushSync(() => {
 
 일부 브라우저 API는 콜백 내부의 결과가 DOM에서 동기적으로 사용될 것으로 예상하므로 콜백이 완료될 때까지 렌더링된 DOM을 사용해서 브라우저가 작업할 수 있습니다. 대부분의 경우 React가 이를 자동으로 처리하지만, 때에 따라 강제로 동기적 업데이트를 해야 할 수 있습니다.
 
-예를 들어 `onbeforeprint` 브라우저 API를 사용하면 프린트 대화 상자가 열리기 직전에 페이지를 변경할 수 있습니다. 문서를 더 잘 표시하기 위해 사용자가 정의한 프린트 스타일을 적용하는 데 유용합니다. 아래 예시에서는 `onbeforeprint` 콜백 내에서 `flushSync`를 사용하여 React State를 DOM으로 즉시 "Flush"합니다. 그런 다음 프린트 다이얼로그가 열릴 때까지 `isPrinting`이 "yes"로 표시됩니다.
+예를 들어 `onbeforeprint` 브라우저 API를 사용하면 프린트 대화 상자가 열리기 직전에 페이지를 변경할 수 있습니다. 문서를 더 잘 표시하기 위해 사용자가 정의한 프린트 스타일을 적용하는 데 유용합니다. 아래 예시에서는 `onbeforeprint` 콜백 내에서 `flushSync`를 사용하여 React State를 DOM으로 즉시 "Flush"합니다. 그러면 프린트 대화 상자가 열리는 시점에는 `isPrinting`이 이미 "yes"로 표시됩니다.
 
 <Sandpack>
 
@@ -125,7 +126,7 @@ export default function PrintApp() {
 
 <Pitfall>
 
-`flushSync`를 사용하면 애플리케이션의 성능이 크게 저하될 수 있으며 보류 중인 Suspense 바운더리가 Fallback State를 표시하도록 강제할 수 있습니다.
+`flushSync`를 사용하면 애플리케이션의 성능이 크게 저하될 수 있으며 보류 중인 Suspense 바운더리가 Fallback State를 표시하도록 예기치 않게 강제할 수 있습니다.
 
 대부분의 경우 `flushSync`를 사용하지 않을 수 있으므로 최후의 수단으로 사용하세요.
 
@@ -195,7 +196,7 @@ useEffect(() => {
 }, []);
 ```
 
-이렇게 하면 현재 렌더링을 마친 뒤, 업데이트를 처리하기 위한 동기 렌더링을 한 번 더 예약합니다.
+이렇게 하면 현재 렌더링을 마친 뒤 업데이트를 처리하기 위한 동기 렌더링을 한 번 더 예약합니다.
 
 <Pitfall>
 
